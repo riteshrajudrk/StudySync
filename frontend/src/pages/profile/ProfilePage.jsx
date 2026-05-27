@@ -30,11 +30,11 @@ export const ProfilePage = () => {
         <h2 className="mt-4 text-2xl font-semibold text-apptext">{user?.name}</h2>
         <p className="mt-2 text-sm text-appsecondary">{user?.email}</p>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-appmutedsurface p-4">
+          <div className="rounded-2xl bg-appmutedsurface p-4 dark:!bg-slate-900">
             <p className="text-xl font-semibold text-apptext">{user?.studyHours?.toFixed(1) || "0.0"}</p>
             <p className="text-sm text-appsecondary">Study hours</p>
           </div>
-          <div className="rounded-2xl bg-appmutedsurface p-4">
+          <div className="rounded-2xl bg-appmutedsurface p-4 dark:!bg-slate-900">
             <p className="text-xl font-semibold text-apptext">{user?.streak || 0}</p>
             <p className="text-sm text-appsecondary">Day streak</p>
           </div>
@@ -58,7 +58,7 @@ export const ProfilePage = () => {
           <label className="grid gap-2 text-sm text-appsecondary">
             <span>Bio</span>
             <textarea
-              className="min-h-36 w-full rounded-2xl border border-appborder bg-appsurface px-4 py-3 text-apptext outline-none focus:border-blue-600 dark:focus:border-brand-400"
+              className="min-h-36 w-full rounded-2xl border border-appborder bg-appsurface px-4 py-3 text-apptext outline-none focus:border-blue-600 dark:!border-slate-800 dark:!bg-slate-900 dark:text-white dark:focus:border-indigo-400"
               value={form.bio}
               onChange={(event) => setForm((current) => ({ ...current, bio: event.target.value }))}
             />

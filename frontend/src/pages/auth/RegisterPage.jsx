@@ -53,7 +53,7 @@ export const RegisterPage = () => {
       </form>
       <p className="mt-6 text-sm text-appsecondary">
         Already have an account?{" "}
-        <Link to="/login" className="text-indigo-600 dark:text-mint">
+        <Link to="/login" className="text-indigo-600 dark:text-sky-300">
           Login
         </Link>
       </p>

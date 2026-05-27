@@ -67,7 +67,7 @@ export const DashboardPage = () => {
           value={dashboard.totals.totalSessionsCompleted || 0}
           hint="A strong rhythm compounds into long-term retention"
           icon={ChartNoAxesCombined}
-          accent="text-brand-300"
+          accent="text-indigo-600 dark:text-sky-300"
         />
         <StatCard label="Current Streak" value={`${dashboard.streak} days`} hint="Daily momentum" icon={Flame} accent="text-orange-500 dark:text-peach" />
         <StatCard label="Badges Earned" value={dashboard.badges.length} hint="Consistency rewards" icon={Medal} accent="text-amber-500 dark:text-gold" />
@@ -81,14 +81,14 @@ export const DashboardPage = () => {
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1.2fr_0.8fr]">
         <ActivityChart title="Today by Hour" data={recentHours} />
         <Card>
-          <h3 className="text-lg font-semibold text-apptext">Recent sessions</h3>
-          <p className="mt-1 text-sm text-appsecondary">A quick view into your latest completed sessions.</p>
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent sessions</h3>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">A quick view into your latest completed sessions.</p>
           <div className="mt-5 space-y-3">
             {dashboard.recentSessions.map((session) => (
-              <div key={session._id} className="rounded-2xl bg-appmutedsurface p-4">
-                <p className="font-medium text-apptext">{session.roomId?.roomName}</p>
-                <p className="mt-1 text-sm text-appsecondary">{formatDateTime(session.startTime)}</p>
-                <p className="mt-2 text-sm text-indigo-600 dark:text-mint">{formatMinutes(session.duration)}</p>
+              <div key={session._id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:!border-slate-800 dark:!bg-slate-900">
+                <p className="font-medium text-slate-900 dark:text-white">{session.roomId?.roomName}</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{formatDateTime(session.startTime)}</p>
+                <p className="mt-2 text-sm text-indigo-600 dark:text-sky-300">{formatMinutes(session.duration)}</p>
               </div>
             ))}
           </div>

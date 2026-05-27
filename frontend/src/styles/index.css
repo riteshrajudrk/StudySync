@@ -20,16 +20,16 @@
 
 .dark {
   color-scheme: dark;
-  --app-bg: 16 23 40;
-  --app-surface: 15 23 42;
-  --app-card: 255 255 255 / 0.05;
-  --app-muted-surface: 255 255 255 / 0.08;
-  --app-border: 255 255 255 / 0.10;
-  --app-text: 255 255 255;
-  --app-secondary: 148 163 184;
-  --app-muted: 100 116 139;
-  --app-accent: 113 113 248;
-  --app-overlay: 15 23 42 / 0.7;
+  --app-bg: 3 7 18;
+  --app-surface: 11 18 32;
+  --app-card: 15 23 42;
+  --app-muted-surface: 22 31 52;
+  --app-border: 51 65 85;
+  --app-text: 241 245 249;
+  --app-secondary: 191 219 254;
+  --app-muted: 148 163 184;
+  --app-accent: 129 140 248;
+  --app-overlay: 2 6 23;
 }
 
 html,
@@ -39,22 +39,31 @@ body,
   width: 100%;
 }
 
+html {
+  background: #f1f5f9;
+}
+
 body {
   margin: 0;
   overflow-x: hidden;
   font-family: "Space Grotesk", sans-serif;
   background: #f1f5f9;
+  color: rgb(var(--app-text));
 }
 
 .bg-app-gradient {
   background: #f1f5f9;
 }
 
+.dark,
 .dark body,
+.dark #root,
 .dark .bg-app-gradient {
   background:
-    radial-gradient(circle at top left, rgba(73, 111, 241, 0.32), transparent 32%),
-    radial-gradient(circle at right center, rgba(113, 244, 200, 0.15), transparent 28%),
+    radial-gradient(circle at 10% 8%, rgba(99, 102, 241, 0.24), transparent 26%),
+    radial-gradient(circle at 88% 14%, rgba(34, 211, 238, 0.14), transparent 24%),
+    radial-gradient(circle at 52% 78%, rgba(56, 189, 248, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(8, 13, 26, 0.98) 0%, rgba(3, 7, 18, 1) 100%),
     rgb(var(--app-bg));
 }
 
@@ -76,9 +85,18 @@ button {
 }
 
 .light-panel {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 18px 38px rgba(15, 23, 42, 0.05);
 }
 
 .dark .light-panel {
-  box-shadow: 0 20px 60px rgba(16, 23, 40, 0.22);
+  box-shadow:
+    0 30px 80px rgba(2, 6, 23, 0.58),
+    0 10px 28px rgba(15, 23, 42, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.16);
 }

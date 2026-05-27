@@ -24,8 +24,11 @@ export const LoginPage = () => {
 
   return (
     <Card className="mx-auto max-w-md">
-      <h2 className="text-2xl font-semibold text-apptext sm:text-3xl">Welcome back</h2>
-      <p className="mt-2 text-sm text-appsecondary">Log in to rejoin your study rooms and continue your streak.</p>
+      <div className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-indigo-600 dark:border dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-sky-200">
+        Welcome back
+      </div>
+      <h2 className="mt-4 text-2xl font-semibold text-slate-900 dark:text-white sm:text-3xl">Continue your focused rhythm</h2>
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Log in to rejoin your study rooms and continue your streak.</p>
       <form className="mt-6 grid gap-4" onSubmit={handleSubmit}>
         <Input
           label="Email"
@@ -45,9 +48,9 @@ export const LoginPage = () => {
           {submitting ? "Logging in..." : "Login"}
         </Button>
       </form>
-      <p className="mt-6 text-sm text-appsecondary">
+      <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">
         New to StudySync?{" "}
-        <Link to="/register" className="text-indigo-600 dark:text-mint">
+        <Link to="/register" className="text-indigo-600 dark:text-sky-300">
           Create an account
         </Link>
       </p>

@@ -47,7 +47,7 @@ export const RoomsPage = () => {
 
   return (
     <div className="space-y-6 overflow-x-hidden">
-      <section className="rounded-3xl bg-white p-4 shadow-sm dark:border dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+      <section className="rounded-3xl bg-white p-4 shadow-sm dark:!border dark:!border-slate-800 dark:!bg-slate-950 sm:p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.28em] text-slate-600 dark:text-slate-400">Study rooms</p>
@@ -63,8 +63,8 @@ export const RoomsPage = () => {
       </section>
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:border dark:border-slate-700 dark:bg-slate-900">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:!border dark:!border-slate-800 dark:!bg-slate-950">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4 py-3 dark:!border-slate-800 dark:!bg-slate-900">
             <Search className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
             <input
               className="w-full bg-transparent text-slate-900 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-slate-500"
@@ -75,11 +75,11 @@ export const RoomsPage = () => {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:border dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:!border dark:!border-slate-800 dark:!bg-slate-950">
           <p className="text-sm text-slate-600 dark:text-slate-400">Join via invite code</p>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">
             <input
-              className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 uppercase placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 sm:flex-1"
+              className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 uppercase placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:!border-slate-800 dark:!bg-slate-900 dark:text-white dark:placeholder:text-slate-500 sm:flex-1"
               placeholder="ABC12345"
               value={inviteCode}
               onChange={(event) => setInviteCode(event.target.value.toUpperCase())}

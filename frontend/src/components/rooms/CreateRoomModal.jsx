@@ -37,11 +37,11 @@ export const CreateRoomModal = ({ onCreated, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-appoverlay/40 p-4 backdrop-blur-md dark:bg-brand-950/80 sm:p-6">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-appoverlay/40 p-4 backdrop-blur-md dark:bg-slate-950/86 sm:p-6">
       <div className="grid min-h-full place-items-center">
-        <Card className="w-full max-w-xl">
+        <Card className="w-full max-w-xl dark:!border-slate-800 dark:!bg-slate-950">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="text-lg font-semibold text-apptext sm:text-xl">Create study room</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">Create study room</h3>
             <Button type="button" variant="ghost" onClick={onClose} className="w-full sm:w-auto">
               Close
             </Button>
@@ -54,10 +54,10 @@ export const CreateRoomModal = ({ onCreated, onClose }) => {
               onChange={(event) => setForm((current) => ({ ...current, roomName: event.target.value }))}
               required
             />
-            <label className="grid gap-2 text-sm text-appsecondary">
+            <label className="grid gap-2 text-sm text-slate-600 dark:text-slate-300">
               <span>Description</span>
               <textarea
-                className="min-h-28 w-full rounded-2xl border border-appborder bg-appsurface px-4 py-3 text-apptext outline-none focus:border-blue-600 dark:focus:border-brand-400"
+                className="min-h-28 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:!border-slate-800 dark:!bg-slate-900 dark:text-white dark:focus:border-indigo-400 dark:focus:ring-indigo-400"
                 placeholder="Set goals, agenda, and room expectations."
                 value={form.description}
                 onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))}
@@ -79,7 +79,7 @@ export const CreateRoomModal = ({ onCreated, onClose }) => {
                 onChange={(event) => setForm((current) => ({ ...current, tags: event.target.value }))}
               />
             </div>
-            <label className="flex items-center gap-3 rounded-2xl border border-appborder bg-appsurface px-4 py-3 text-sm text-appsecondary">
+            <label className="flex items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-600 dark:!border-slate-800 dark:!bg-slate-900 dark:text-slate-200">
               <input
                 type="checkbox"
                 checked={form.focusModeEnabled}

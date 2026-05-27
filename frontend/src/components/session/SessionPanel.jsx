@@ -17,12 +17,13 @@ export const SessionPanel = ({
   const remainingMs = sessionState?.remainingMs ?? 0;
 
   return (
-    <Card>
+    <Card className="relative overflow-hidden dark:!bg-slate-950">
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-r from-indigo-100/60 via-transparent to-sky-100/60 dark:from-indigo-500/12 dark:via-violet-500/8 dark:to-sky-500/10" />
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0">
-          <p className="text-sm uppercase tracking-[0.28em] text-appsecondary">Session timer</p>
-          <p className="mt-3 text-4xl font-semibold text-apptext sm:text-5xl lg:text-6xl">{formatTimer(remainingMs)}</p>
-          <p className="mt-2 text-sm text-appsecondary">
+        <div className="relative min-w-0">
+          <p className="text-sm uppercase tracking-[0.28em] text-slate-600 dark:text-slate-400">Session timer</p>
+          <p className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">{formatTimer(remainingMs)}</p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             {sessionState ? `${sessionState.mode} session in sync for every member` : "No active session yet"}
           </p>
         </div>
@@ -32,14 +33,14 @@ export const SessionPanel = ({
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                className={`min-h-12 rounded-2xl px-4 py-3 text-sm ${durationMode === "pomodoro" ? "bg-blue-600 text-white dark:bg-brand-500" : "border border-appborder bg-appsurface text-appsecondary dark:bg-white/10 dark:text-slate-300"}`}
+                className={`min-h-12 rounded-2xl px-4 py-3 text-sm transition ${durationMode === "pomodoro" ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 dark:bg-gradient-to-r dark:from-indigo-500 dark:to-sky-500 dark:text-slate-950 dark:shadow-[0_16px_36px_rgba(56,189,248,0.18)]" : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:!border-slate-800 dark:!bg-slate-900 dark:text-slate-200"}`}
                 onClick={() => setDurationMode("pomodoro")}
               >
                 Pomodoro 25m
               </button>
               <button
                 type="button"
-                className={`min-h-12 rounded-2xl px-4 py-3 text-sm ${durationMode === "custom" ? "bg-blue-600 text-white dark:bg-brand-500" : "border border-appborder bg-appsurface text-appsecondary dark:bg-white/10 dark:text-slate-300"}`}
+                className={`min-h-12 rounded-2xl px-4 py-3 text-sm transition ${durationMode === "custom" ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 dark:bg-gradient-to-r dark:from-indigo-500 dark:to-sky-500 dark:text-slate-950 dark:shadow-[0_16px_36px_rgba(56,189,248,0.18)]" : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:!border-slate-800 dark:!bg-slate-900 dark:text-slate-200"}`}
                 onClick={() => setDurationMode("custom")}
               >
                 Custom
@@ -47,7 +48,7 @@ export const SessionPanel = ({
             </div>
             {durationMode === "custom" && (
               <input
-                className="w-full rounded-2xl border border-appborder bg-appsurface px-4 py-3 text-apptext"
+                className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:!border-slate-800 dark:!bg-slate-900 dark:text-white dark:focus:border-indigo-400 dark:focus:ring-indigo-400"
                 type="number"
                 min="5"
                 max="180"

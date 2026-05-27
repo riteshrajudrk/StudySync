@@ -157,10 +157,10 @@ export const RoomDetailsPage = () => {
         <Card>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
-              <p className="text-sm uppercase tracking-[0.28em] text-appsecondary">Study room</p>
-              <h2 className="mt-3 break-words text-2xl font-semibold text-apptext sm:text-3xl">{room.roomName}</h2>
-              <p className="mt-3 max-w-3xl text-appsecondary">{room.description}</p>
-              <div className="mt-5 flex flex-wrap gap-3 text-sm text-appsecondary">
+              <p className="text-sm uppercase tracking-[0.28em] text-slate-600 dark:text-slate-400">Study room</p>
+              <h2 className="mt-3 break-words text-2xl font-semibold text-slate-900 dark:text-white sm:text-3xl">{room.roomName}</h2>
+              <p className="mt-3 max-w-3xl text-slate-600 dark:text-slate-300">{room.description}</p>
+              <div className="mt-5 flex flex-wrap gap-3 text-sm text-slate-600 dark:text-slate-400">
                 <span>Owner: {room.owner?.name}</span>
                 <span>Created: {formatDateTime(room.createdAt)}</span>
                 <span>Invite: {room.inviteCode}</span>
@@ -192,23 +192,23 @@ export const RoomDetailsPage = () => {
         </Card>
 
         <Card>
-          <h3 className="text-lg font-semibold text-apptext">Participants</h3>
-          <p className="mt-1 text-sm text-appsecondary">
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Participants</h3>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Live member list with presence-ready sockets and collaborative accountability.
           </p>
           <div className="mt-5 space-y-3">
             {room.members?.map((member) => (
-              <div key={member._id || member.id} className="rounded-2xl bg-appmutedsurface px-4 py-3">
+              <div key={member._id || member.id} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:!border-slate-800 dark:!bg-slate-900">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3">
                     <img src={member.avatar} alt={member.name} className="h-10 w-10 shrink-0 rounded-2xl" />
                     <div className="min-w-0">
-                      <p className="font-medium text-apptext">{member.name}</p>
-                      <p className="truncate text-xs text-appmuted">{member.email}</p>
+                      <p className="font-medium text-slate-900 dark:text-white">{member.name}</p>
+                      <p className="truncate text-xs text-slate-400 dark:text-slate-500">{member.email}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-appsecondary sm:justify-end">
-                    <UserCheck2 className="h-4 w-4 shrink-0 text-indigo-600 dark:text-mint" />
+                  <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 sm:justify-end">
+                    <UserCheck2 className="h-4 w-4 shrink-0 text-indigo-600 dark:text-sky-300" />
                     <span>{member.studyHours?.toFixed?.(1) || "0.0"} hrs</span>
                   </div>
                 </div>
@@ -232,8 +232,8 @@ export const RoomDetailsPage = () => {
 
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[0.75fr_1.25fr]">
         <Card>
-          <h3 className="text-lg font-semibold text-apptext">Focus mode checklist</h3>
-          <p className="mt-1 text-sm text-appsecondary">Small prompts that keep the room intentional.</p>
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Focus mode checklist</h3>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Small prompts that keep the room intentional.</p>
           <div className="mt-5 space-y-3">
             {[
               "Set your target for this session",
@@ -241,7 +241,7 @@ export const RoomDetailsPage = () => {
               "Share one accountability update in chat",
               "Review progress before ending the timer"
             ].map((item) => (
-              <label key={item} className="flex items-center gap-3 rounded-2xl bg-appmutedsurface px-4 py-3 text-sm text-appsecondary">
+              <label key={item} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:!border-slate-800 dark:!bg-slate-900 dark:text-slate-200">
                 <input type="checkbox" />
                 <span>{item}</span>
               </label>

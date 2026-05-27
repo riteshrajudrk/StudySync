@@ -1,13 +1,24 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useState } from "react";
 
 const ThemeContext = createContext(null);
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => localStorage.getItem("studysync_theme") || "dark");
+  const [theme, setTheme] = useState(() => {
+    const storedTheme = localStorage.getItem("studysync_theme");
+    if (storedTheme === "light" || storedTheme === "dark") {
+      return storedTheme;
+    }
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+  useLayoutEffect(() => {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    document.body.classList.toggle("dark", isDark);
+    document.documentElement.dataset.theme = theme;
+    document.body.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+    document.body.style.colorScheme = theme;
     localStorage.setItem("studysync_theme", theme);
   }, [theme]);
 

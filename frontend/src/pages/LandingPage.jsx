@@ -32,16 +32,16 @@ const features = [
 export const LandingPage = () => (
   <div className="min-h-screen overflow-x-hidden bg-app-gradient text-apptext">
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <header className="light-panel flex flex-col gap-4 rounded-[24px] border border-appborder bg-appcard px-4 py-4 dark:bg-brand-950/60 dark:shadow-panel dark:backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <header className="light-panel flex flex-col gap-4 rounded-[24px] border border-appborder bg-appcard px-4 py-4 dark:border-slate-800/70 dark:bg-slate-950/62 dark:shadow-panel dark:backdrop-blur-2xl sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div>
           <p className="text-xl font-semibold">StudySync</p>
           <p className="text-sm text-appsecondary">Collaborative Study Room Platform</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to="/login" className="rounded-2xl px-4 py-2 text-center text-sm text-appsecondary transition hover:bg-slate-100 dark:hover:bg-white/10">
+          <Link to="/login" className="rounded-2xl px-4 py-2 text-center text-sm text-appsecondary transition hover:bg-slate-100 dark:hover:bg-slate-800/72">
             Log in
           </Link>
-          <Link to="/register" className="rounded-2xl bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-blue-700 dark:bg-brand-500 dark:hover:bg-brand-400">
+          <Link to="/register" className="rounded-2xl bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-blue-700 dark:bg-gradient-to-r dark:from-indigo-500 dark:to-sky-500 dark:text-slate-950 dark:hover:from-indigo-400 dark:hover:to-sky-400">
             Get started
           </Link>
         </div>
@@ -62,18 +62,18 @@ export const LandingPage = () => (
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <Link
               to="/register"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700 dark:bg-gradient-to-r dark:from-indigo-500 dark:to-sky-500 dark:text-slate-950 dark:hover:from-indigo-400 dark:hover:to-sky-400"
             >
               Start studying
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/login" className="rounded-2xl border border-appborder bg-appsurface px-5 py-3 text-center text-appsecondary transition hover:bg-slate-50 dark:hover:bg-white/10">
+            <Link to="/login" className="rounded-2xl border border-appborder bg-appsurface px-5 py-3 text-center text-appsecondary transition hover:bg-slate-50 dark:border-slate-800/70 dark:bg-slate-900/68 dark:hover:bg-slate-800/72">
               Explore dashboard
             </Link>
           </div>
         </div>
 
-        <div className="light-panel rounded-[28px] border border-appborder bg-appcard p-5 dark:bg-brand-950/70 dark:shadow-panel dark:backdrop-blur-xl sm:rounded-[36px] sm:p-6">
+        <div className="light-panel rounded-[28px] border border-appborder bg-appcard p-5 dark:border-slate-800/70 dark:bg-slate-950/62 dark:shadow-panel dark:backdrop-blur-2xl sm:rounded-[36px] sm:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {[
               ["Focus rooms", "Shared presence, timer sync, and persistent chat"],
@@ -92,8 +92,8 @@ export const LandingPage = () => (
 
       <section className="grid grid-cols-1 gap-4 pb-16 md:grid-cols-2 xl:grid-cols-5">
         {features.map(({ icon: Icon, title, description }) => (
-          <div key={title} className="light-panel rounded-[30px] border border-appborder bg-appcard p-6 dark:bg-brand-950/60 dark:shadow-panel dark:backdrop-blur-xl">
-            <div className="inline-flex rounded-2xl bg-indigo-50 p-3 text-indigo-600 dark:bg-white/10 dark:text-mint">
+          <div key={title} className="light-panel rounded-[30px] border border-appborder bg-appcard p-6 dark:border-slate-800/70 dark:bg-slate-950/62 dark:shadow-panel dark:backdrop-blur-2xl">
+            <div className="inline-flex rounded-2xl bg-indigo-50 p-3 text-indigo-600 dark:border dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-sky-200">
               <Icon className="h-6 w-6" />
             </div>
             <h3 className="mt-5 text-lg font-semibold">{title}</h3>
