@@ -4,6 +4,8 @@ import { authApi } from "../api/authApi";
 
 const AuthContext = createContext(null);
 
+const getErrorMessage = (error, fallbackMessage) => error?.response?.data?.message || fallbackMessage;
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -34,15 +36,29 @@ export const AuthProvider = ({ children }) => {
   };
 
   const login = async (payload) => {
-    const { data } = await authApi.login(payload);
-    setSession(data.token, data.user);
-    toast.success("Welcome back");
+    try {
+      const { data } = await authApi.login(payload);
+      setSession(data.token, data.user);
+      toast.success("Welcome back");
+      return data;
+    } catch (error) {
+      const message = getErrorMessage(error, "Unable to log in");
+      toast.error(message);
+      throw new Error(message);
+    }
   };
 
   const register = async (payload) => {
-    const { data } = await authApi.register(payload);
-    setSession(data.token, data.user);
-    toast.success("Account created");
+    try {
+      const { data } = await authApi.register(payload);
+      setSession(data.token, data.user);
+      toast.success("Account created");
+      return data;
+    } catch (error) {
+      const message = getErrorMessage(error, "Unable to create account");
+      toast.error(message);
+      throw new Error(message);
+    }
   };
 
   const logout = () => {
@@ -57,9 +73,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateProfile = async (payload) => {
-    const { data } = await authApi.updateProfile(payload);
-    setUser(data.user);
-    toast.success("Profile updated");
+    try {
+      const { data } = await authApi.updateProfile(payload);
+      setUser(data.user);
+      toast.success("Profile updated");
+      return data;
+    } catch (error) {
+      const message = getErrorMessage(error, "Unable to update profile");
+      toast.error(message);
+      throw new Error(message);
+    }
   };
 
   const value = useMemo(

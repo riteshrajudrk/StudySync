@@ -32,8 +32,12 @@ export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   const user = await User.findOne({ email });
 
-  if (!user || !(await bcrypt.compare(password, user.password))) {
-    throw new ApiError(StatusCodes.UNAUTHORIZED, "Invalid email or password");
+  if (!user) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "No account found for this email");
+  }
+
+  if (!(await bcrypt.compare(password, user.password))) {
+    throw new ApiError(StatusCodes.UNAUTHORIZED, "Incorrect password");
   }
 
   res.json({

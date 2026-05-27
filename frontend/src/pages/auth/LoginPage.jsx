@@ -10,13 +10,17 @@ export const LoginPage = () => {
   const { login } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setSubmitting(true);
+    setErrorMessage("");
     try {
       await login(form);
       navigate("/dashboard");
+    } catch (error) {
+      setErrorMessage(error.message || "Unable to log in");
     } finally {
       setSubmitting(false);
     }
@@ -47,6 +51,7 @@ export const LoginPage = () => {
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? "Logging in..." : "Login"}
         </Button>
+        {errorMessage ? <p className="text-sm text-rose-500 dark:text-rose-300">{errorMessage}</p> : null}
       </form>
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">
         New to StudySync?{" "}
