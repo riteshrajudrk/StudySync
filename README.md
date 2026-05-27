@@ -1,161 +1,47 @@
 # StudySync
 
-StudySync is a production-style collaborative study room platform for students preparing for exams and interviews. It combines real-time rooms, synchronized study timers, persistent chat, analytics, streaks, and a distraction-conscious UI.
+StudySync is a collaborative study room platform built for students preparing for exams and interviews. It combines focused rooms, real-time chat, synchronized timers, analytics, and user authentication in a modern full-stack app.
 
-## 1. System Architecture
+## Tech Stack
 
 ### Frontend
-- React + Vite SPA
-- Tailwind CSS for design system and responsive UI
-- Context API for auth, theme, and socket lifecycle
-- Socket.io client for real-time room collaboration
-- Axios API layer
-- Recharts for analytics visualization
+- React
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Socket.io Client
+- Recharts
 
 ### Backend
-- Node.js + Express REST API
-- MongoDB + Mongoose models
-- JWT authentication with bcrypt password hashing
-- Socket.io for room-level live events
-- Modular controllers, routes, middleware, and services
+- Node.js
+- Express
+- MongoDB Atlas / MongoDB
+- Mongoose
+- JWT Authentication
+- bcrypt
+- Socket.io
 
-### Realtime Flow
-1. User authenticates and receives a JWT.
-2. Frontend stores token and opens a Socket.io connection with auth payload.
-3. User joins a room over REST and Socket.io.
-4. Chat, typing, participant updates, and synchronized session events are broadcast to the room.
-5. Completed sessions are persisted and rolled into analytics and streaks.
+## Features
 
-## 2. Database Schema
+- User registration and login
+- JWT-based protected routes
+- Profile page and profile updates
+- Create, join, leave, and delete study rooms
+- Invite-code room joining
+- Real-time room chat
+- Live participant updates
+- Shared session timer with Pomodoro/custom modes
+- Dashboard with study analytics
+- Light and dark theme support
+- Responsive layout for desktop, tablet, and mobile
 
-### User
-```js
-{
-  _id,
-  name,
-  email,
-  password,
-  avatar,
-  bio,
-  studyHours,
-  streak,
-  totalSessionsCompleted,
-  lastActiveDate,
-  badges,
-  createdAt,
-  updatedAt
-}
-```
-
-### Room
-```js
-{
-  _id,
-  roomName,
-  description,
-  owner,
-  members[],
-  maxParticipants,
-  inviteCode,
-  tags[],
-  focusModeEnabled,
-  createdAt,
-  updatedAt
-}
-```
-
-### Session
-```js
-{
-  _id,
-  roomId,
-  participants[],
-  startedBy,
-  startTime,
-  endTime,
-  duration,
-  mode,
-  status,
-  targetDuration,
-  createdAt,
-  updatedAt
-}
-```
-
-### Message
-```js
-{
-  _id,
-  roomId,
-  sender,
-  message,
-  timestamp,
-  createdAt,
-  updatedAt
-}
-```
-
-## 3. API Routes
-
-### Auth
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/profile`
-- `PUT /api/auth/profile`
-
-### Rooms
-- `GET /api/rooms`
-- `POST /api/rooms`
-- `POST /api/rooms/join-by-code`
-- `GET /api/rooms/:roomId`
-- `POST /api/rooms/:roomId/join`
-- `POST /api/rooms/:roomId/leave`
-- `PATCH /api/rooms/:roomId/invite-code`
-- `DELETE /api/rooms/:roomId`
-
-### Sessions
-- `GET /api/sessions/:roomId/state`
-- `POST /api/sessions/:roomId/start`
-- `POST /api/sessions/:roomId/pause`
-- `POST /api/sessions/:roomId/resume`
-- `POST /api/sessions/:roomId/end`
-
-### Messages
-- `GET /api/messages/:roomId`
-
-### Dashboard
-- `GET /api/dashboard`
-
-## 4. Socket Events
-
-### Client -> Server
-- `room:join`
-- `room:leave`
-- `chat:message`
-- `chat:typing`
-- `session:started`
-- `session:paused`
-- `session:resumed`
-- `session:ended`
-
-### Server -> Client
-- `room:user-joined`
-- `room:user-left`
-- `room:participants`
-- `chat:new-message`
-- `chat:typing`
-- `session:state`
-- `session:started`
-- `session:paused`
-- `session:resumed`
-- `session:ended`
-- `presence:update`
-
-## 5. Complete Folder Structure
+## Project Structure
 
 ```text
 StudySync/
 ├── backend/
+│   ├── api/
 │   ├── src/
 │   │   ├── config/
 │   │   ├── controllers/
@@ -164,10 +50,8 @@ StudySync/
 │   │   ├── routes/
 │   │   ├── services/
 │   │   ├── socket/
-│   │   ├── utils/
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── .env.example
+│   │   └── utils/
+│   ├── .env
 │   └── package.json
 ├── frontend/
 │   ├── src/
@@ -178,118 +62,172 @@ StudySync/
 │   │   ├── hooks/
 │   │   ├── layouts/
 │   │   ├── pages/
-│   │   ├── styles/
-│   │   ├── utils/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
-│   ├── index.html
-│   ├── tailwind.config.js
-│   └── vite.config.js
+│   │   └── styles/
+│   ├── .env
+│   └── package.json
 ├── .gitignore
-├── package.json
-└── README.md
+└── package.json
 ```
 
-## 6. Frontend Highlights
+## Environment Variables
 
-- Beautiful landing page with premium gradient treatment
-- Protected dashboard, rooms, room details, and profile routes
-- Reusable cards, buttons, inputs, loading, and empty states
-- Search and filter rooms
-- Join by invite code
-- Real-time room chat with typing indicators and auto-scroll
-- Synchronized session timer UI
-- Leaderboard and analytics charts
-- Theme toggle
-- Responsive sidebar shell
-- Focus checklist and productivity cues
+### Backend: `backend/.env`
 
-## 7. Backend Highlights
+```env
+PORT=5000
+CLIENT_URL=http://localhost:5173
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=7d
+```
 
-- Secure auth with JWT + bcrypt
-- Mongoose models for users, rooms, sessions, and messages
-- Protected room, chat, session, and dashboard APIs
-- Invite code generation and regeneration
-- Session lifecycle management with in-memory timer sync
-- Dashboard aggregation queries
-- Socket authentication and room broadcasts
-- Consistency streak and badge calculation
+### Frontend: `frontend/.env`
 
-## 8. Setup Instructions
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_SOCKET_URL=http://localhost:5000
+```
 
-### Prerequisites
-- Node.js 18+
-- MongoDB running locally or a cloud MongoDB URI
+## Installation
 
-### Install
-1. Install backend dependencies:
-   ```bash
-   cd backend
-   npm install
-   ```
-2. Install frontend dependencies:
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-3. Copy env files:
-   - `backend/.env.example` -> `backend/.env`
-   - `frontend/.env.example` -> `frontend/.env`
+Install dependencies in the root, frontend, and backend as needed:
 
-### Run
-1. Start backend:
-   ```bash
-   cd backend
-   npm run dev
-   ```
-2. Start frontend:
-   ```bash
-   cd frontend
-   npm run dev
-   ```
-3. Open `http://localhost:5173`
+```bash
+npm install
+cd backend && npm install
+cd ../frontend && npm install
+```
 
-## 9. README Coverage
+## Running Locally
 
-This README includes:
-- system architecture
-- database schema
-- API routes
-- socket events
-- folder structure
-- setup flow
-- deployment guide
+### Start backend
 
-## 10. Deployment Steps
+```bash
+cd backend
+npm run dev
+```
 
-### Backend Deployment
-1. Provision MongoDB Atlas or another managed MongoDB instance.
-2. Deploy the backend to Render, Railway, Fly.io, or a VPS.
-3. Set environment variables:
-   - `PORT`
-   - `CLIENT_URL`
-   - `MONGODB_URI`
-   - `JWT_SECRET`
-   - `JWT_EXPIRES_IN`
-4. Start command:
-   ```bash
-   npm run start
-   ```
+### Start frontend
 
-### Frontend Deployment
-1. Deploy the Vite app to Vercel, Netlify, or Cloudflare Pages.
-2. Set:
-   - `VITE_API_URL`
-   - `VITE_SOCKET_URL`
-3. Build command:
-   ```bash
-   npm run build
-   ```
-4. Publish the generated `dist/` directory.
+```bash
+cd frontend
+npm run dev
+```
 
-### Production Notes
-- For horizontally scaled sockets, replace the in-memory timer store with Redis.
-- Add request rate limiting and input validation middleware before launch.
-- Move avatar generation to a first-party upload flow if external avatar URLs are restricted.
-- Add refresh tokens or secure cookie auth if you need longer-lived enterprise sessions.
+Frontend runs on `http://localhost:5173` by default.  
+Backend runs on `http://localhost:5000` by default.
+
+## Root Scripts
+
+From the project root:
+
+```bash
+npm run dev:frontend
+npm run dev:backend
+npm run build:frontend
+npm run start:backend
+```
+
+## Main API Routes
+
+### Auth
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/profile`
+- `PUT /api/auth/profile`
+
+### Rooms
+- `GET /api/rooms`
+- `POST /api/rooms`
+- `GET /api/rooms/:roomId`
+- `POST /api/rooms/:roomId/join`
+- `POST /api/rooms/join-by-code`
+- `POST /api/rooms/:roomId/leave`
+- `DELETE /api/rooms/:roomId`
+- `POST /api/rooms/:roomId/invite-code`
+
+### Messages
+- `GET /api/messages/:roomId`
+
+### Sessions
+- `GET /api/sessions/:roomId/state`
+- `POST /api/sessions/:roomId/start`
+- `POST /api/sessions/:roomId/pause`
+- `POST /api/sessions/:roomId/resume`
+- `POST /api/sessions/:roomId/end`
+
+### Dashboard
+- `GET /api/dashboard`
+
+## Real-Time Events
+
+Socket events used in the app include:
+
+- `room:join`
+- `room:leave`
+- `room:participants`
+- `chat:message`
+- `chat:new-message`
+- `chat:typing`
+- `session:started`
+- `session:paused`
+- `session:resumed`
+- `session:ended`
+- `session:state`
+
+## Database Models
+
+### User
+- `name`
+- `email`
+- `password`
+- `avatar`
+- `bio`
+- `studyHours`
+- `streak`
+
+### Room
+- `roomName`
+- `description`
+- `owner`
+- `members`
+- `maxParticipants`
+- `inviteCode`
+- `tags`
+- `focusModeEnabled`
+
+### Session
+- `roomId`
+- `startTime`
+- `endTime`
+- `duration`
+
+### Message
+- `roomId`
+- `sender`
+- `message`
+- `timestamp`
+
+## Deployment Notes
+
+### Frontend
+- Vercel config is available in [frontend/vercel.json](frontend/vercel.json)
+
+### Backend
+- Vercel config is available in [backend/vercel.json](backend/vercel.json)
+- REST API can be deployed this way, but Socket.io works better on a long-running backend host like Render or Railway
+
+Recommended production split:
+- Frontend on Vercel
+- Backend on Render / Railway
+- MongoDB on Atlas
+
+## Notes
+
+- Restart the backend after changing `backend/.env`
+- Restart the frontend after changing `frontend/.env`
+- If dark mode or environment changes do not appear immediately, do a hard refresh
+
+## License
+
+This project is for learning, portfolio, and evaluation purposes.
